@@ -1,0 +1,86 @@
+.task {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: grab;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  box-shadow: var(--shadow);
+  user-select: none;
+}
+
+.task:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.task:active {
+  cursor: grabbing;
+}
+
+.task.dragging {
+  opacity: 0.5;
+  transform: rotate(2deg);
+}
+
+.task-content {
+  flex: 1;
+  text-align: left;
+}
+
+.task-title {
+  margin: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.task-delete-btn {
+  background: transparent;
+  border: none;
+  color: var(--danger);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.task-delete-btn:hover {
+  background: rgba(244, 67, 54, 0.1);
+  color: var(--danger);
+  transform: scale(1.1);
+}
+
+.task-delete-btn:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 768px) {
+  .task {
+    padding: 12px;
+  }
+
+  .task-title {
+    font-size: 14px;
+  }
+
+  .task-delete-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 20px;
+  }
+}
